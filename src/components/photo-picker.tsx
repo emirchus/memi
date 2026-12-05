@@ -28,7 +28,7 @@ export function PhotoPicker({ label, hint, files, onChange, max }: Props) {
       {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
       <div className="flex flex-wrap gap-3">
         {files.map((f, i) => (
-          <div key={i} className="relative size-24 overflow-hidden rounded-lg border">
+          <div key={i} className="pop-in sticker relative size-24 overflow-hidden rounded-xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={urls[i]} alt={f.name} className="size-full object-cover" />
             <button
@@ -42,7 +42,7 @@ export function PhotoPicker({ label, hint, files, onChange, max }: Props) {
           </div>
         ))}
         {files.length < max && (
-          <label className="flex size-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed text-xs text-muted-foreground hover:bg-muted">
+          <label className="flex size-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-foreground/50 text-xs font-semibold text-muted-foreground transition hover:-rotate-3 hover:bg-primary/40 active:scale-95">
             <ImagePlus className="size-5" />
             Agregar
             <input

@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarPlus, Download, MessageCircle, Phone } from "lucide-react";
+import { Cargando } from "@/components/admin/cargando";
 import { requireAdmin } from "@/lib/admin-auth";
 import { actualizarTurno } from "@/app/admin/actions";
 import { fechaLarga } from "@/lib/dates";
@@ -15,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 const DURACIONES = [30, 60, 90, 120, 150, 180, 240, 300, 360];
 
-export default async function TurnoDetalle({ params }: { params: Promise<{ id: string }> }) {
+async function TurnoDetalle({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
@@ -157,5 +159,13 @@ export default async function TurnoDetalle({ params }: { params: Promise<{ id: s
         </section>
       )}
     </div>
+  );
+}
+
+export default function Page(props: { params: Promise<{ id: string }> }) {
+  return (
+    <Suspense fallback={<Cargando />}>
+      <TurnoDetalle {...props} />
+    </Suspense>
   );
 }

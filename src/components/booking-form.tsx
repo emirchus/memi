@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
-import { CalendarIcon, CheckCircle2, Loader2 } from "lucide-react";
+import { CalendarIcon, Loader2 } from "lucide-react";
+import { HeartDoodle, Sparkle } from "@/components/doodles";
+import { Confetti } from "@/components/fx/confetti";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -40,6 +42,14 @@ export function BookingForm() {
   const [refs, setRefs] = useState<File[]>([]);
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+
+  const checks = [
+    nombre.trim().length >= 2, whatsapp.trim().length >= 6, !!servicio,
+    !!fecha, !!hora, descripcion.trim().length >= 5, actual.length > 0,
+  ];
+  const listos = checks.filter(Boolean).length;
+  const mensaje =
+    listos === 0 ? "empecemos ♡" : listos < 4 ? "vas bien ✿" : listos < 7 ? "casi lista ✦" : "¡lista para enviar! ♡";
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -85,8 +95,13 @@ export function BookingForm() {
 
   if (done)
     return (
-      <div className="sticker flex flex-col items-center gap-3 rounded-3xl bg-card p-10 text-center">
-        <CheckCircle2 className="size-12 text-primary" />
+      <div className="sticker relative flex flex-col items-center gap-3 overflow-hidden rounded-3xl bg-card p-10 text-center">
+        <Confetti />
+        <div className="relative">
+          <HeartDoodle className="floaty size-16 text-accent" />
+          <Sparkle className="twinkle absolute -right-5 -top-2 size-6 text-primary" />
+          <Sparkle className="twinkle absolute -left-5 top-6 size-4 text-secondary" style={{ animationDelay: "-1s" }} />
+        </div>
         <h3 className="font-heading text-2xl">¡listo, recibí tu solicitud! ♡</h3>
         <p className="text-muted-foreground">
           Te escribo por WhatsApp para confirmar el día y el horario.
@@ -96,6 +111,15 @@ export function BookingForm() {
 
   return (
     <form onSubmit={onSubmit} className="sticker space-y-6 rounded-3xl bg-card p-6 sm:p-8">
+      <div className="flex items-center justify-between gap-3 rounded-2xl bg-muted px-4 py-2.5" aria-live="polite">
+        <span className="flex gap-1" aria-hidden>
+          {checks.map((ok, i) => (
+            <HeartDoodle key={i} className={`size-5 transition-colors ${ok ? "bump text-accent" : "text-card"}`} />
+          ))}
+        </span>
+        <span className="font-heading text-sm">{mensaje}</span>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="nombre">Nombre</Label>

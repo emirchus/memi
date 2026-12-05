@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Camera } from "lucide-react";
+import { Cargando } from "@/components/admin/cargando";
 import { requireAdmin } from "@/lib/admin-auth";
 import { fechaCorta } from "@/lib/dates";
 import {
@@ -15,7 +17,7 @@ const FILTROS: { id: Estado | "todos"; label: string }[] = [
   { id: "todos", label: "todos" },
 ];
 
-export default async function Solicitudes({
+async function Solicitudes({
   searchParams,
 }: {
   searchParams: Promise<{ estado?: string }>;
@@ -84,5 +86,13 @@ export default async function Solicitudes({
         </ul>
       )}
     </>
+  );
+}
+
+export default function Page(props: { searchParams: Promise<{ estado?: string }> }) {
+  return (
+    <Suspense fallback={<Cargando />}>
+      <Solicitudes {...props} />
+    </Suspense>
   );
 }

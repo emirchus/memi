@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Cargando } from "@/components/admin/cargando";
 import { requireAdmin } from "@/lib/admin-auth";
 import { MESES, fechaLarga, hoyAR } from "@/lib/dates";
 import { cuando, servicioNombre, turnosEntre } from "@/lib/turnos";
@@ -9,7 +11,7 @@ import { CopyButton } from "@/components/admin/copy-button";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export default async function Calendario({
+async function Calendario({
   searchParams,
 }: {
   searchParams: Promise<{ m?: string; d?: string }>;
@@ -132,5 +134,13 @@ export default async function Calendario({
         )}
       </section>
     </>
+  );
+}
+
+export default function Page(props: { searchParams: Promise<{ m?: string; d?: string }> }) {
+  return (
+    <Suspense fallback={<Cargando />}>
+      <Calendario {...props} />
+    </Suspense>
   );
 }
