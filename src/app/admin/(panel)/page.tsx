@@ -70,7 +70,7 @@ async function Solicitudes({
                       <h2 className="truncate font-heading text-lg">{t.nombre}</h2>
                       <EstadoBadge estado={t.estado} />
                     </div>
-                    <p className="text-sm font-semibold">{servicioNombre(t.servicio)}</p>
+                    <p className="text-sm font-semibold">{servicioNombre(t.servicio)}{t.zona ? ` · ${t.zona}` : ""}</p>
                     <p className="text-sm text-muted-foreground">
                       {fechaCorta(c.fecha)}{c.hora ? ` · ${c.hora} hs` : ""}
                       {t.estado === "pendiente" && " (pedido)"}

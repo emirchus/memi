@@ -103,7 +103,7 @@ async function Calendario({
                     <span className="w-14 shrink-0 text-center font-heading text-lg">{c.hora ?? "—"}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-bold">{t.nombre}</span>
-                      <span className="block truncate text-sm text-muted-foreground">{servicioNombre(t.servicio)}</span>
+                      <span className="block truncate text-sm text-muted-foreground">{servicioNombre(t.servicio)}{t.zona ? ` · ${t.zona}` : ""}</span>
                     </span>
                     <EstadoBadge estado={t.estado} />
                   </Link>

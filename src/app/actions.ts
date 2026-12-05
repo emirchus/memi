@@ -42,6 +42,7 @@ const turnoSchema = z.object({
   batchId: z.uuid(),
   nombre: z.string().trim().min(2).max(100),
   whatsapp: z.string().trim().min(6).max(30),
+  zona: z.string().trim().min(2).max(120),
   servicio: z.enum(SERVICIOS.map((s) => s.id) as [string, ...string[]]),
   fecha: z.iso.date(),
   hora: z.enum(HORARIOS as [string, ...string[]]),
@@ -70,6 +71,7 @@ export async function createTurno(
   const { error } = await supabaseAdmin().from("turnos").insert({
     nombre: d.nombre,
     whatsapp: d.whatsapp,
+    zona: d.zona,
     servicio: d.servicio,
     fecha_preferida: d.fecha,
     hora_preferida: d.hora,

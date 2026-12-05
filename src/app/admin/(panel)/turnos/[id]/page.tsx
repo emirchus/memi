@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarPlus, Download, MessageCircle, Phone } from "lucide-react";
+import { ArrowLeft, CalendarPlus, Download, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Cargando } from "@/components/admin/cargando";
 import { requireAdmin } from "@/lib/admin-auth";
 import { actualizarTurno } from "@/app/admin/actions";
@@ -67,6 +67,21 @@ async function TurnoDetalle({ params }: { params: Promise<{ id: string }> }) {
         </Button>
       </div>
       <p className="-mt-2 text-center text-sm text-muted-foreground">{t.whatsapp}</p>
+
+      {t.zona && (
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.zona)}`}
+          target="_blank" rel="noreferrer"
+          className="sticker flex items-center gap-3 rounded-2xl bg-accent p-4 font-semibold"
+        >
+          <MapPin className="size-5 shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs font-bold uppercase tracking-wide">zona</span>
+            {t.zona}
+          </span>
+          <span className="text-xs underline">ver mapa</span>
+        </a>
+      )}
 
       {/* Cuándo */}
       <section className="sticker rounded-2xl bg-card p-4">

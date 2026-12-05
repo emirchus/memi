@@ -9,6 +9,7 @@ export type Turno = {
   created_at: string;
   nombre: string;
   whatsapp: string;
+  zona: string | null;
   servicio: string;
   fecha_preferida: string;
   hora_preferida: string | null;
@@ -99,7 +100,9 @@ export function eventoDeTurno(t: Turno) {
     fecha: t.fecha_confirmada,
     hora: t.hora_confirmada,
     duracionMin: t.duracion_min,
+    ubicacion: t.zona ?? "",
     descripcion: [
+      t.zona ? `Zona: ${t.zona}` : "",
       `WhatsApp: ${t.whatsapp}`,
       t.descripcion,
       t.notas_admin ? `Notas: ${t.notas_admin}` : "",

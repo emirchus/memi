@@ -7,6 +7,7 @@ type EventInput = {
   hora: string; // HH:MM
   duracionMin: number;
   descripcion: string;
+  ubicacion?: string;
 };
 
 const esc = (s: string) =>
@@ -45,6 +46,7 @@ export function buildIcs(events: EventInput[], name = "Turnos Memi") {
       `DTSTART:${utcStamp(e.fecha, e.hora)}`,
       `DTEND:${utcStamp(e.fecha, e.hora, e.duracionMin)}`,
       `SUMMARY:${esc(e.titulo)}`,
+      ...(e.ubicacion ? [`LOCATION:${esc(e.ubicacion)}`] : []),
       `DESCRIPTION:${esc(e.descripcion)}`,
       "BEGIN:VALARM",
       "ACTION:DISPLAY",
@@ -65,6 +67,7 @@ export function googleCalendarUrl(e: EventInput) {
     dates: `${localStamp(e.fecha, e.hora)}/${localStamp(e.fecha, e.hora, e.duracionMin)}`,
     ctz: "America/Argentina/Buenos_Aires",
     details: e.descripcion,
+    ...(e.ubicacion ? { location: e.ubicacion } : {}),
   });
   return `https://calendar.google.com/calendar/render?${p}`;
 }

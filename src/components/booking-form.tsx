@@ -32,6 +32,7 @@ const extOf = (f: File) => {
 export function BookingForm() {
   const [nombre, setNombre] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [zona, setZona] = useState("");
   const [servicio, setServicio] = useState("");
   const [fecha, setFecha] = useState<Date>();
   const [hoy, setHoy] = useState<Date>();
@@ -44,7 +45,7 @@ export function BookingForm() {
   const [done, setDone] = useState(false);
 
   const checks = [
-    nombre.trim().length >= 2, whatsapp.trim().length >= 6, !!servicio,
+    nombre.trim().length >= 2, whatsapp.trim().length >= 6, zona.trim().length >= 2, !!servicio,
     !!fecha, !!hora, descripcion.trim().length >= 5, actual.length > 0,
   ];
   const listos = checks.filter(Boolean).length;
@@ -77,7 +78,7 @@ export function BookingForm() {
 
       const res = await createTurno({
         batchId: slots.batchId,
-        nombre, whatsapp, servicio,
+        nombre, whatsapp, zona, servicio,
         fecha: format(fecha, "yyyy-MM-dd"),
         hora, descripcion,
         fotoActual: slots.actual!.path,
@@ -129,6 +130,13 @@ export function BookingForm() {
           <Label htmlFor="wsp">WhatsApp</Label>
           <Input id="wsp" type="tel" required placeholder="11 2345 6789" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} />
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="zona">Zona / barrio</Label>
+        <Input id="zona" required minLength={2} maxLength={120} autoComplete="address-level2"
+          placeholder="Ej: Ramos Mejía, Palermo, Quilmes…" value={zona} onChange={(e) => setZona(e.target.value)} />
+        <p className="text-sm text-muted-foreground">Atiendo a domicilio: necesito saber a qué zona ir ♡</p>
       </div>
 
       <div className="space-y-2">
